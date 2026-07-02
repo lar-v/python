@@ -2,6 +2,7 @@ import pytest
 from task_9_5 import calculate
 
 @pytest.mark.parametrize('a, b, operation, expected', [
+    (2.0, 0.0, '/', 'Error u can\'t divide by zero'),
     (2.0, 3.0, '+', 5.0),
     (10.0, 4.0, '-', 6.0),
     (6.0, 7.0, '*', 42.0),
