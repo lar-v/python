@@ -54,23 +54,27 @@ def show_menu():
     print('4. Удалить пароли')
     print('5. Выход')
 
-    user_choice = int(input('Please input your choice: '))
-
-    match user_choice:
-        case 1:
-            print('Показать пароли')
-            show_password()
-        case 2:
-            print('Добавить пароли')
-            add_password()
-        case 3:
-            print('Обновить пароли')
-            update_password()
-        case 4:
-            print('Удалить пароли')
-            delete_password()
-        case _:
-            exit()
+    user_choice = input('Please input your choice: ')
+    if user_choice.isdigit():
+        match int(user_choice):
+            case 1:
+                print('Показать пароли')
+                show_password()
+            case 2:
+                print('Добавить пароли')
+                add_password()
+            case 3:
+                print('Обновить пароли')
+                update_password()
+            case 4:
+                print('Удалить пароли')
+                delete_password()
+            case 5:
+                exit()
+            case _:
+                print(*'Читайте внимательнее, для кого написаны цифры?')
+    else:
+        print('Допускается только ввод цифер')
 
 while True:
     show_menu()
